@@ -51,6 +51,7 @@
     "checkin": true,
     "exchange": true,
     "whitelist": true,
+    "reborn": false,
     "invite": false,
     "leave_ban": true,
     "uplays": true,

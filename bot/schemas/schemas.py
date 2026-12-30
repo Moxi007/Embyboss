@@ -50,6 +50,7 @@ class Open(BaseModel):
     checkin_lv: Optional[str] = 'd'
     exchange: bool
     whitelist: bool
+    reborn: bool = False
     invite: bool
     invite_lv: Optional[str] = 'b'
     leave_ban: bool

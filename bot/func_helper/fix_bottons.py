@@ -111,7 +111,10 @@ def send_changetg_ikb(cr_id, rp_id):
 
 
 def store_ikb():
-    return ikb([[(f'♾️ 兑换白名单', 'store-whitelist'), (f'🔥 兑换解封禁', 'store-reborn')],
+    first_row = [(f'♾️ 兑换白名单', 'store-whitelist')]
+    if config.open.reborn:
+        first_row.append((f'🔥 兑换解封禁', 'store-reborn'))
+    return ikb([first_row,
                 [(f'🎟️ 兑换注册码', 'store-invite'), (f'🔍 查询注册码', 'store-query')],
                 [(f'❌ 取消', 'members')]])
 
@@ -349,6 +352,7 @@ def cr_renew_ikb():
     checkin = '✔️' if config.open.checkin else '❌'
     exchange = '✔️' if config.open.exchange else '❌'
     whitelist = '✔️' if config.open.whitelist else '❌'
+    reborn = '✔️' if config.open.reborn else '❌'
     invite = '✔️' if config.open.invite else '❌'
     # 添加邀请等级的显示
     lv_dic = {
@@ -364,6 +368,7 @@ def cr_renew_ikb():
                  InlineButton(f'签到等级: {checkin_lv_text}', f'set_checkin_lv'),
                  InlineButton(f'{exchange} 自动{config.money}续期', f'set_renew-exchange'),
                  InlineButton(f'{whitelist} 兑换白名单', f'set_renew-whitelist'),
+                 InlineButton(f'{reborn} 兑换解封', f'set_renew-reborn'),
                  InlineButton(f'{invite} 兑换邀请码', f'set_renew-invite'),
                  InlineButton(f'邀请等级: {invite_lv_text}', f'set_invite_lv')
                  )

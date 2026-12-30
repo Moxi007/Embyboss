@@ -632,6 +632,8 @@ async def do_store(_, call):
 @debounce(wait=2)
 @dedup()
 async def do_store_reborn(_, call):
+    if not config.open.reborn:
+        return await callAnswer(call, '❌ 管理员未开启此兑换', True)
     e = await sql_get_emby(tg=call.from_user.id)
     if not e:
         return
