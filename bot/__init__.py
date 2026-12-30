@@ -162,18 +162,6 @@ if len(extra_emby_libs) > 0:
 
 
 from pyrogram import enums
-import inspect
-import pyrogram.sync as _pyrogram_sync
-
-_pyrogram_async_to_sync = _pyrogram_sync.async_to_sync
-
-def _compat_async_to_sync(obj, name):
-    fn = getattr(obj, name)
-    if inspect.iscoroutinefunction(fn) or inspect.isasyncgenfunction(fn):
-        _pyrogram_async_to_sync(obj, name)
-
-_pyrogram_sync.async_to_sync = _compat_async_to_sync
-
 from pyromod import Client
 
 proxy = None if not config.proxy.scheme else config.proxy.dict()
